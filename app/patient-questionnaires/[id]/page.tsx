@@ -75,7 +75,6 @@ export default function PatientQuestionnaires({ params }: PatientQuestionnairesP
   const handleDownloadPDF = async (questionnaireResponseId: number) => {
     try {
       const response = await QuestionnaireAPI.downloadPDF(questionnaireResponseId);
-      console.log(response);
       const url = window.URL.createObjectURL(new Blob([response], { type: 'application/pdf' }));
       const link = document.createElement('a');
       link.href = url;
