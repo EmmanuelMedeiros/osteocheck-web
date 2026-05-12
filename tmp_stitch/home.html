@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OsteoCheck - Professional Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#1f5a7a",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#8ecef7",
+                        "primary-fixed-dim": "#8ecef7",
+                        "on-surface-variant": "#40484e",
+                        "on-primary-fixed-variant": "#004c6b",
+                        "surface-container": "#eceef0",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#006e6e",
+                        "on-tertiary-fixed-variant": "#064c6b",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary": "#2563eb",
+                        "outline": "#70787e",
+                        "outline-variant": "#c0c7ce",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#2563eb",
+                        "on-secondary-fixed": "#002020",
+                        "surface-variant": "#e0e3e5",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-dim": "#d8dadc",
+                        "on-background": "#191c1e",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-container": "#9bd0f6",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error": "#ffffff",
+                        "background": "#f7f9fb",
+                        "on-primary-container": "#91d1fb",
+                        "primary-container": "#dbeafe",
+                        "secondary-fixed-dim": "#76d6d5",
+                        "tertiary": "#00425f",
+                        "tertiary-fixed-dim": "#98cdf2",
+                        "secondary-container": "#eff6ff",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#001e2d",
+                        "primary": "#1d4ed8",
+                        "on-secondary-fixed-variant": "#004f4f",
+                        "primary-fixed": "#c6e7ff",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#93f2f2",
+                        "on-surface": "#191c1e",
+                        "tertiary-fixed": "#c7e7ff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#001e2e"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(247, 249, 251, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-on-surface min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col p-4 space-y-2 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 z-50">
+<div class="flex items-center gap-3 mb-8 px-2">
+<img alt="OsteoCheck Icon" class="w-8 h-8 rounded-lg" src="https://lh3.googleusercontent.com/aida/ADBb0uhrqLK66As9oXneM_60ktDOq9THsB8z2S_2pRpXTZW1STznpvSGjBc_qZtRIqwF5QfHlKdt3yE_llWzUDkOq93A4UG7ZD9W1y4Zf92fWh69C5FevhXN-A-17jmLqRtsTwi6chRsmR_mxxkuK6hEZaAp1dnPelFURp_-hOH28TQ0ur7yL9OpADBVeP8NEzSnQjIAa1owhj3gjEnsGkb-tGwxC_T5TyYfDpN5zcnbYY2b-V914rFw3kGkwNMvqFaEMbcmMMkYrQ-WNg"/>
+<div>
+<p class="text-lg font-black text-blue-900 dark:text-blue-100 font-headline leading-tight">OsteoCheck</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest font-bold">Clinical Admin</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 py-2.5 px-4 rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-4 transition-all bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm rounded-lg hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="medical_services">medical_services</span>
+<span class="font-medium text-sm">Patient Records</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-4 rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="font-medium text-sm">Staff Directory</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-4 rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+<span class="font-medium text-sm">Reports</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 py-2 px-4 rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="font-medium text-sm">Help Center</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-4 rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="font-medium text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 w-full z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-sm transition-all antialiased">
+<div class="flex justify-between items-center px-6 py-3 ml-64">
+<div class="flex items-center gap-8 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-blue-500/20 text-on-surface" placeholder="Search staff, records, or files..." type="text"/>
+</div>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors" href="#">Overview</a>
+<a class="text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors" href="#">Reports</a>
+<a class="text-sm text-blue-700 dark:text-blue-300 font-semibold" href="#">Archive</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold shadow-sm hover:bg-blue-700 transition-colors active:scale-95">
+                    Add New Entry
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 p-10 min-h-screen">
+<div class="max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<div class="mb-4">
+<img alt="OsteoCheck Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0uiEsvO3_B7uPnsGzRfmHuEDAbex8ju3dF_Dm6rWU6j-nCEw1RtgOL_IpYaimcN8zcS7gXYDvfHbicCXoNxb0-EQ2d0nt-OtjFaRhc6z4HVDxEtRUyvRk-BuFgG0VfWX4esaYSgvKgBuRVcKtwgP84Jdq_6jIe-qxe7KPDiQPsO8fwPpCP6C2UU_EfNEZJ7U5c7ak7QcZ8k4kjUyZ2LOHcvO1dRu3iQv0SuXmvS2vjNdvfzwJqz4G4qa-paq4XfhMXTBUf_LlOfOvlQ"/>
+</div>
+<h1 class="text-4xl font-extrabold font-headline text-blue-900 dark:text-blue-100 tracking-tight mb-2">Staff Directory</h1>
+<p class="text-slate-500 dark:text-slate-400 font-body">Manage registered healthcare professionals and clinical specialists across departments.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 font-headline font-bold text-sm text-blue-700 dark:text-blue-300 hover:bg-white dark:hover:bg-slate-800 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+                        Filter
+                    </button>
+<button class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 font-headline font-bold text-sm text-blue-700 dark:text-blue-300 hover:bg-white dark:hover:bg-slate-800 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+                        Export List
+                    </button>
+</div>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm transition-all hover:translate-y-[-2px]">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Total Active Staff</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-headline text-blue-600 dark:text-blue-400">1,284</span>
+<span class="text-xs font-bold text-emerald-500 flex items-center"><span class="material-symbols-outlined text-xs" data-icon="arrow_upward">arrow_upward</span> 12%</span>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm transition-all hover:translate-y-[-2px]">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Verification Pending</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-headline text-blue-600 dark:text-blue-400">42</span>
+<span class="text-xs font-bold text-red-500 flex items-center"><span class="material-symbols-outlined text-xs" data-icon="warning">warning</span> Priority</span>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-sm transition-all hover:translate-y-[-2px]">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Average Satisfaction</p>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-black font-headline text-blue-600 dark:text-blue-400">4.92</span>
+<span class="text-xs font-bold text-blue-500 flex items-center"><span class="material-symbols-outlined text-xs" data-icon="star">star</span> High Trust</span>
+</div>
+</div>
+</div>
+<!-- The Archive (Professional Table) -->
+<div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="text-left bg-slate-50 dark:bg-slate-800/50">
+<th class="px-8 py-5 text-sm font-bold text-blue-900 dark:text-blue-100 font-headline tracking-tight">Professional</th>
+<th class="px-8 py-5 text-sm font-bold text-blue-900 dark:text-blue-100 font-headline tracking-tight">Specialty</th>
+<th class="px-8 py-5 text-sm font-bold text-blue-900 dark:text-blue-100 font-headline tracking-tight">Email</th>
+<th class="px-8 py-5 text-sm font-bold text-blue-900 dark:text-blue-100 font-headline tracking-tight">Status</th>
+<th class="px-8 py-5 text-sm font-bold text-blue-900 dark:text-blue-100 font-headline tracking-tight text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 font-bold overflow-hidden">
+<img alt="Dr. Sarah Connor" class="w-full h-full object-cover" data-alt="Close up portrait of a professional female doctor in white coat with stethoscope, soft professional studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJcEPVDYCrqXe6Zck5Xnb4Bq-TuverB87j_4hRX7P56G4zm1_WuMdfxxzb9PXz1-ZqMBoW7Vqyi_m83G2xaHI6GeEx_Qj652JO58FDWarqFuFf5fWHU3-xrFrMAjzSrTixsgqZ9zwyZimaO8S1gknLPzUfmdQyn7NA51Y-yVI_aY3rYrOmXL_yBZZhM2gRxGHOGCaNLSF-N9XR3Iry0nOwEWmXXIJGIaw-LHfAHqel3MmxP4AF_EQqMQxqyhaYWXO-3Ck5RpS4udeX"/>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white font-headline">Dr. Sarah Connor</p>
+<p class="text-xs text-slate-500">ID: OC-99021</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-sm text-slate-600 dark:text-slate-400">Cardiology</span>
+</td>
+<td class="px-8 py-6">
+<span class="text-sm text-slate-600 dark:text-slate-400 font-medium">s.connor@osteocheck.com</span>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                                        Active
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right relative">
+<div class="inline-block text-left group/menu">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-all text-slate-400">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+<div class="absolute right-8 top-12 w-48 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl z-10 hidden group-hover/menu:block glass-panel">
+<div class="py-2">
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                                                    Edit Profile
+                                                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+                                                    View Cases
+                                                </a>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 font-bold overflow-hidden">
+<img alt="Dr. James Smith" class="w-full h-full object-cover" data-alt="Professional male doctor with glasses and medical scrubs, smiling gently, clean clinical background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkiQag0yOs9wRAgexef9-8mGGF0DBMxfxt2IO7j33ekJTV1Ulcm678_5323bhCx9YMAMeO_99vHHiEoTmMlw-N-BjKksyxxL4gP3gSY8j719V0sBRDCUm9gHXctJH_CcF24IcMa45Cr5wCdmjyMbrIsL5lMLV3J1EJ3PAbHxjUdEDRZPVswWHtojc12N9asIK61RKF8sHhTGh9nPEZnef6snm0ofYJyhpaSdN-XvRWSdtvoVbbsIaU2dSbRr6K8wt2qo7S7CjcA-G6"/>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white font-headline">Dr. James Smith</p>
+<p class="text-xs text-slate-500">ID: OC-10482</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-sm text-slate-600 dark:text-slate-400">Neurology</span>
+</td>
+<td class="px-8 py-6">
+<span class="text-sm text-slate-600 dark:text-slate-400 font-medium">j.smith@osteocheck.com</span>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                                        Active
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right relative">
+<div class="inline-block text-left group/menu">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-all text-slate-400">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+<div class="absolute right-8 top-12 w-48 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl z-10 hidden group-hover/menu:block glass-panel">
+<div class="py-2">
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                                                    Edit Profile
+                                                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+                                                    View Cases
+                                                </a>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 font-bold overflow-hidden">
+<img alt="Dr. Elena Rodriguez" class="w-full h-full object-cover" data-alt="Young female healthcare professional in blue scrubs with a friendly expression, soft hospital corridor background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBMTLDuA-ip4hZfKQJpHH6ZSf5G99-rnDzNJJi1d_swoL3Aky_aggVt32oBkx_qU9FVq9VRZxoKZKdPg2dUpbYZkzaQMryZwBQkPEktPiGWVw-ioSX_W-QejZe9_lFbcHP5uTcKzRa92pfk_hUAAUiIJ_PXFdsZs59luRF7Qsc1U-1WxAlvoslHkPcznHmhG-Nt6M0VGD9EUGUEJNbO6Vh7jTg9krByXI9DalScNCu47BZs0aG2BXeabFX8ZOxB5VVnt9QqAanizTO"/>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white font-headline">Dr. Elena Rodriguez</p>
+<p class="text-xs text-slate-500">ID: OC-22104</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-sm text-slate-600 dark:text-slate-400">Pediatrics</span>
+</td>
+<td class="px-8 py-6">
+<span class="text-sm text-slate-600 dark:text-slate-400 font-medium">e.rodriguez@osteocheck.com</span>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                                        Away
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right relative">
+<div class="inline-block text-left group/menu">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-all text-slate-400">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+<div class="absolute right-8 top-12 w-48 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl shadow-xl z-10 hidden group-hover/menu:block glass-panel">
+<div class="py-2">
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                                                    Edit Profile
+                                                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+                                                    View Cases
+                                                </a>
+</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-8 py-4 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
+<p class="text-xs text-slate-500 font-medium">Showing 1 to 3 of 1,284 professionals</p>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-400">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-600 text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400 text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400 text-xs font-bold">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-400">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Insight -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="p-8 rounded-3xl bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30">
+<div class="flex items-center gap-4 mb-6">
+<div class="p-3 bg-blue-600 text-white rounded-2xl">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+</div>
+<h3 class="text-xl font-black font-headline text-blue-900 dark:text-blue-100">Department Distribution</h3>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+<span>Cardiology</span>
+<span>34%</span>
+</div>
+<div class="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-blue-600 w-[34%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+<span>Neurology</span>
+<span>21%</span>
+</div>
+<div class="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-blue-600 w-[21%]"></div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+<span>Pediatrics</span>
+<span>18%</span>
+</div>
+<div class="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-blue-600 w-[18%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-8 rounded-3xl bg-slate-100/50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4 mb-6">
+<div class="p-3 bg-slate-800 dark:bg-slate-700 text-white rounded-2xl">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</div>
+<h3 class="text-xl font-black font-headline text-slate-900 dark:text-white">Recent Activity</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 hover:bg-white dark:hover:bg-slate-800 rounded-2xl transition-all">
+<div class="w-2 h-2 rounded-full bg-blue-500"></div>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300 flex-1">Dr. Connor updated patient files</p>
+<span class="text-[10px] text-slate-400 font-bold">2m ago</span>
+</div>
+<div class="flex items-center gap-4 p-3 hover:bg-white dark:hover:bg-slate-800 rounded-2xl transition-all">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300 flex-1">New staff onboarding: Dr. Wu</p>
+<span class="text-[10px] text-slate-400 font-bold">14m ago</span>
+</div>
+<div class="flex items-center gap-4 p-3 hover:bg-white dark:hover:bg-slate-800 rounded-2xl transition-all">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300 flex-1">Security Alert: Access attempt blocked</p>
+<span class="text-[10px] text-slate-400 font-bold">1h ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

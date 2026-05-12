@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-tertiary-container: #1f5a7a;
+  --color-on-primary: #ffffff;
+  --color-inverse-primary: #8ecef7;
+  --color-primary-fixed-dim: #8ecef7;
+  --color-on-surface-variant: #40484e;
+  --color-on-primary-fixed-variant: #004c6b;
+  --color-surface-container: #eceef0;
+  --color-error: #ba1a1a;
+  --color-surface: #f7f9fb;
+  --color-on-secondary-container: #006e6e;
+  --color-on-tertiary-fixed-variant: #064c6b;
+  --color-surface-container-low: #f2f4f6;
+  --color-secondary: #2563eb;
+  --color-outline: #70787e;
+  --color-outline-variant: #c0c7ce;
+  --color-inverse-on-surface: #eff1f3;
+  --color-on-tertiary: #ffffff;
+  --color-surface-tint: #2563eb;
+  --color-on-secondary-fixed: #002020;
+  --color-surface-variant: #e0e3e5;
+  --color-error-container: #ffdad6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-highest: #e0e3e5;
+  --color-surface-dim: #d8dadc;
+  --color-on-background: #191c1e;
+  --color-on-secondary: #ffffff;
+  --color-on-tertiary-container: #9bd0f6;
+  --color-surface-container-high: #e6e8ea;
+  --color-on-error: #ffffff;
+  --color-background: #f7f9fb;
+  --color-on-primary-container: #91d1fb;
+  --color-primary-container: #dbeafe;
+  --color-secondary-fixed-dim: #76d6d5;
+  --color-tertiary: #00425f;
+  --color-tertiary-fixed-dim: #98cdf2;
+  --color-secondary-container: #eff6ff;
+  --color-inverse-surface: #2d3133;
+  --color-on-primary-fixed: #001e2d;
+  --color-primary: #1d4ed8;
+  --color-on-secondary-fixed-variant: #004f4f;
+  --color-primary-fixed: #c6e7ff;
+  --color-surface-bright: #f7f9fb;
+  --color-secondary-fixed: #93f2f2;
+  --color-on-surface: #191c1e;
+  --color-tertiary-fixed: #c7e7ff;
+  --color-on-error-container: #93000a;
+  --color-on-tertiary-fixed: #001e2e;
+
+  --font-headline: var(--font-manrope);
+  --font-body: var(--font-inter);
+  --font-label: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .glass-panel {
+    background: rgba(247, 249, 251, 0.8);
+    backdrop-filter: blur(20px);
+  }
+
+  .bg-primary-gradient {
+    background: linear-gradient(135deg, var(--color-primary, #3682c3) 0%, var(--color-secondary, #102a43) 100%);
+  }
+
+  .primary-gradient {
+    background: linear-gradient(135deg, var(--color-primary, #3b82c4) 0%, var(--color-secondary, #113251) 100%);
+  }
+
+  .input-underline-focus:focus-within .focus-line {
+    width: 100%;
+  }
+
+  .glass-modal {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+  }
+
+  .gradient-cta {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  }
+
+  /* Ant Design Table Overrides for Tailwind */
+  .osteocheck-custom-table .ant-table {
+    @apply bg-transparent text-slate-700 dark:text-slate-300;
+  }
+
+  .osteocheck-custom-table .ant-table-thead>tr>th {
+    @apply bg-slate-50/50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800 font-bold uppercase tracking-wider px-8 py-6;
+  }
+
+  .osteocheck-custom-table .ant-table-thead>tr>th::before {
+    @apply hidden;
+    /* Hide standard antd column separators */
+  }
+
+  .osteocheck-custom-table .ant-table-tbody>tr>td {
+    @apply border-b border-slate-100 dark:border-slate-800 transition-colors bg-transparent px-8 py-6;
+  }
+
+  .osteocheck-custom-table .ant-table-tbody>tr.ant-table-row:hover>td {
+    @apply bg-slate-50 dark:bg-slate-800/50;
+  }
+
+  .osteocheck-custom-table .ant-pagination {
+    @apply px-8 py-6 m-0;
+  }
+
+  .osteocheck-custom-table .ant-pagination-item {
+    @apply border-slate-200 dark:border-slate-700 hover:border-blue-600 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg;
+  }
+
+  .osteocheck-custom-table .ant-pagination-item-active {
+    @apply border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 font-bold;
+  }
+
+  .osteocheck-custom-table .ant-pagination-prev .ant-pagination-item-link,
+  .osteocheck-custom-table .ant-pagination-next .ant-pagination-item-link {
+    @apply bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 rounded-lg;
+  }
+
+  .osteocheck-custom-table .ant-pagination-disabled .ant-pagination-item-link {
+    @apply opacity-50 cursor-not-allowed;
+  }
 }

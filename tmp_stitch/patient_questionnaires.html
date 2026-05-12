@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Questionnaires | OsteoCheck Clinical</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2563eb",
+              "on-primary": "#ffffff",
+              "primary-container": "#dbeafe",
+              "on-primary-container": "#1e40af",
+              "secondary": "#475569",
+              "surface": "#f8fafc",
+              "on-surface": "#0f172a",
+              "surface-container": "#f1f5f9",
+              "surface-container-high": "#e2e8f0",
+              "outline": "#94a3b8",
+              "outline-variant": "#cbd5e1"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar Component (based on {{DATA:COMPONENTS:COMPONENTS_16}}) -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col p-4 bg-slate-50 dark:bg-slate-950 border-r border-slate-200/50 z-50">
+<div class="px-2 mb-8 flex items-center gap-3">
+<img alt="OsteoCheck Icon" class="w-8 h-8 rounded-lg shadow-sm" src="https://lh3.googleusercontent.com/aida/ADBb0uhrqLK66As9oXneM_60ktDOq9THsB8z2S_2pRpXTZW1STznpvSGjBc_qZtRIqwF5QfHlKdt3yE_llWzUDkOq93A4UG7ZD9W1y4Zf92fWh69C5FevhXN-A-17jmLqRtsTwi6chRsmR_mxxkuK6hEZaAp1dnPelFURp_-hOH28TQ0ur7yL9OpADBVeP8NEzSnQjIAa1owhj3gjEnsGkb-tGwxC_T5TyYfDpN5zcnbYY2b-V914rFw3kGkwNMvqFaEMbcmMMkYrQ-WNg"/>
+<div>
+<h2 class="text-lg font-black text-blue-900 dark:text-blue-100 leading-none">OsteoCheck</h2>
+<p class="text-[10px] uppercase tracking-widest font-bold text-slate-500 mt-1">Clinical Admin</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-blue-500 hover:translate-x-1 transition-transform duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+            Dashboard
+        </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm rounded-lg scale-95 duration-150 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="medical_services" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+            Patient Records
+        </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-blue-500 hover:translate-x-1 transition-transform duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+            Clinical Analytics
+        </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-blue-500 hover:translate-x-1 transition-transform duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+            Staff Directory
+        </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-blue-500 hover:translate-x-1 transition-transform duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+            Reports
+        </a>
+</nav>
+<div class="mt-auto pt-4 space-y-1 border-t border-slate-200/60">
+<a class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-blue-500 hover:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+            Help Center
+        </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-red-500 hover:translate-x-1 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+            Logout
+        </a>
+<button class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-lg text-sm transition-all active:scale-95 shadow-md shadow-blue-200">
+            Add New Entry
+        </button>
+</div>
+</aside>
+<!-- TopNavBar Component (based on {{DATA:COMPONENTS:COMPONENTS_16}}) -->
+<header class="fixed top-0 right-0 left-64 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-center px-8 h-16 w-full">
+<div class="flex items-center gap-8">
+<img alt="OsteoCheck Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0uiEsvO3_B7uPnsGzRfmHuEDAbex8ju3dF_Dm6rWU6j-nCEw1RtgOL_IpYaimcN8zcS7gXYDvfHbicCXoNxb0-EQ2d0nt-OtjFaRhc6z4HVDxEtRUyvRk-BuFgG0VfWX4esaYSgvKgBuRVcKtwgP84Jdq_6jIe-qxe7KPDiQPsO8fwPpCP6C2UU_EfNEZJ7U5c7ak7QcZ8k4kjUyZ2LOHcvO1dRu3iQv0SuXmvS2vjNdvfzwJqz4G4qa-paq4XfhMXTBUf_LlOfOvlQ"/>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-full text-sm focus:ring-2 focus:ring-blue-500/20" placeholder="Search patient records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden lg:flex items-center gap-6 mr-4">
+<a class="text-blue-700 dark:text-blue-300 font-semibold text-sm" href="#">Archives</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 text-sm transition-colors" href="#">Quick Stats</a>
+</nav>
+<div class="h-6 w-px bg-slate-200 mr-2"></div>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-slate-900 leading-none">Clinical Admin</p>
+<p class="text-[10px] text-slate-500 mt-1">ID: 0822-OC</p>
+</div>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-slate-200 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHQ1c7xv9IverzF2nalndVbmeMHAMbPhelxPaiImsyhHDis1Q-KFh7Dk8BYx4sq0uDrShhkoM4nheF12o4gj32lEwEMxY85May5sZePJH7gJuk70ByMe26FaO3zSyaYGTQ5sOeumMahLwRjNmdqXNRQx_y9N6DZaSRM9CBkNs00fhdodUvjxzTQUIFhh1PNa8_4zaN67DSa4fATmSxhsVbMiHHb9u2bHPCCEQUteXGZLXaup-Z-tVXcBDNn95Lde2Q-Z06Dt3547_k"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-28 p-12 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Patient Header Context -->
+<div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<nav class="flex items-center gap-2 text-[10px] text-slate-400 font-bold mb-4 tracking-widest uppercase">
+<span>Patients</span>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<span>John Doe</span>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-blue-600">Questionnaires</span>
+</nav>
+<div class="flex items-center gap-6">
+<div class="w-24 h-24 rounded-3xl overflow-hidden bg-slate-200 border-4 border-white shadow-sm">
+<img alt="Patient Profile Photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsphDmeyLUK7brWDEWqkPpbbC8SLlE4mQtfhPqEBQVNoBb8-6aCT8PHmKV2oe4W7Ln-UMssvYYzR5WyYS2Jn7KuaRcK7_yQXkXbAgZvubyffWLHfnXosSPlPsDvUAdHnng7h4HQsIprx6FyVMCPJCl3XrIXptgoisCASpawJEv9LZt-4hcwEMpxWGUU_AVIFDdA7nByRxeuqy8C1jB1JToqUGuVSNq3xLHVcMC43njvI_3DUZIE2n-wsnm-0SBcnmFweSuEy_CFvvM"/>
+</div>
+<div>
+<h1 class="text-5xl font-black text-slate-900 font-headline tracking-tight leading-tight">John Doe</h1>
+<div class="flex items-center gap-4 mt-2">
+<span class="flex items-center gap-1.5 text-slate-500 text-sm font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="event">event</span>
+                                Born: 12 July 1984
+                            </span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span class="flex items-center gap-1.5 text-slate-500 text-sm font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="fingerprint">fingerprint</span>
+                                ID: MED-99203
+                            </span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 rounded-xl text-blue-600 font-bold border-2 border-blue-100 bg-white hover:bg-blue-50 transition-colors text-sm flex items-center gap-2 active:scale-95">
+<span class="material-symbols-outlined text-lg" data-icon="share">share</span>
+                    Share Records
+                </button>
+<button class="px-6 py-3 rounded-xl bg-blue-600 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-blue-200 hover:bg-blue-700 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                    New Questionnaire
+                </button>
+</div>
+</div>
+<!-- Bento Layout for Content -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Main Archive List (Col 8) -->
+<div class="col-span-12 lg:col-span-8 space-y-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-2xl font-black font-headline text-slate-900">Patient Questionnaires</h2>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="sort_by_alpha">sort_by_alpha</span>
+</button>
+</div>
+</div>
+<!-- Archive List Container -->
+<div class="space-y-4">
+<!-- Questionnaire Item 1 -->
+<div class="bg-white p-6 rounded-2xl border border-slate-100 flex items-center justify-between group hover:border-blue-200 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]" data-icon="assignment">assignment</span>
+</div>
+<div>
+<h3 class="text-lg font-extrabold text-slate-900 font-headline leading-tight">General Health Assessment</h3>
+<div class="flex items-center gap-4 mt-1.5">
+<span class="text-sm text-slate-500 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="calendar_today">calendar_today</span>
+                                        10/05/2026
+                                    </span>
+<span class="text-sm text-slate-500 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="person">person</span>
+                                        Dr. Sarah Connor
+                                    </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+                                Download PDF
+                            </button>
+</div>
+</div>
+<!-- Questionnaire Item 2 -->
+<div class="bg-white p-6 rounded-2xl border border-slate-100 flex items-center justify-between group hover:border-blue-200 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]" data-icon="medical_information">medical_information</span>
+</div>
+<div>
+<h3 class="text-lg font-extrabold text-slate-900 font-headline leading-tight">Follow-up Consultation</h3>
+<div class="flex items-center gap-4 mt-1.5">
+<span class="text-sm text-slate-500 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="calendar_today">calendar_today</span>
+                                        22/04/2026
+                                    </span>
+<span class="text-sm text-slate-500 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="person">person</span>
+                                        Dr. Sarah Connor
+                                    </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+                                Download PDF
+                            </button>
+</div>
+</div>
+<!-- Questionnaire Item 3 -->
+<div class="bg-white p-6 rounded-2xl border border-slate-100 flex items-center justify-between group hover:border-blue-200 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]" data-icon="psychology">psychology</span>
+</div>
+<div>
+<h3 class="text-lg font-extrabold text-slate-900 font-headline leading-tight">Mental Wellness Screening</h3>
+<div class="flex items-center gap-4 mt-1.5">
+<span class="text-sm text-slate-500 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="calendar_today">calendar_today</span>
+                                        15/03/2026
+                                    </span>
+<span class="text-sm text-slate-500 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" data-icon="person">person</span>
+                                        Dr. Sarah Connor
+                                    </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm flex items-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+                                Download PDF
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar Contextual Data (Col 4) -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Assigned Professional Card -->
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+<h3 class="text-xs font-black tracking-[0.2em] uppercase text-slate-400 mb-6">Attending Physician</h3>
+<div class="flex items-center gap-4 mb-8">
+<img alt="Dr. Sarah Connor" class="w-20 h-20 rounded-2xl object-cover border-2 border-slate-50 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnqDDVPr_mG1-ylcOKP3jcg1rAwvXKTkZejgW1YFU_ZLXE-fni5_uFEaXfEXEDvzWKOaOL0mDAFE5pThklZru14YKE9qv4SS3FXLMof9Ze9SBhpwJqlDxMOg-Y50gszEV31gkP2VEuEwxMmgAX0zX6sj--Y5puXfky3QLpIOmfqd29U9Xbu-feT46a4kI8H92cXAGjOm_TW-TOsQeTfw8Eh2JytoFzNvIKslfLpOs_x0bItld-9DyKtwhMbftst9svDWsSnyOyZpM_"/>
+<div>
+<p class="text-xl font-black font-headline text-slate-900">Dr. Sarah Connor</p>
+<p class="text-sm text-blue-600 font-bold">Senior Cardiologist</p>
+</div>
+</div>
+<div class="space-y-3">
+<button class="w-full py-3 rounded-xl bg-blue-50 text-blue-700 text-sm font-bold flex items-center justify-center gap-2 hover:bg-blue-100 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
+                            Contact Professional
+                        </button>
+<button class="w-full py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-lg" data-icon="calendar_month">calendar_month</span>
+                            Schedule Review
+                        </button>
+</div>
+</div>
+<!-- Statistics Summary -->
+<div class="bg-slate-900 text-white p-8 rounded-3xl relative overflow-hidden shadow-2xl shadow-blue-200/40">
+<!-- Abstract Background Decoration -->
+<div class="absolute -right-4 -bottom-4 w-40 h-40 rounded-full bg-blue-500/20 blur-3xl"></div>
+<div class="absolute -left-10 -top-10 w-48 h-48 rounded-full bg-white/5 blur-3xl"></div>
+<div class="relative z-10">
+<h3 class="text-[10px] font-black tracking-[0.2em] uppercase text-slate-400 mb-10">Patient Compliance Activity</h3>
+<div class="grid grid-cols-2 gap-8 mb-10">
+<div>
+<p class="text-4xl font-black font-headline mb-1">12</p>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Completed</p>
+</div>
+<div>
+<p class="text-4xl font-black font-headline mb-1 text-blue-400">02</p>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Pending</p>
+</div>
+</div>
+<div class="pt-8 border-t border-white/10">
+<div class="flex justify-between mb-3 items-end">
+<p class="text-xs font-bold text-slate-300">Health Score</p>
+<span class="text-xl font-black text-white">88%</span>
+</div>
+<div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+<div class="w-[88%] h-full bg-blue-500 rounded-full shadow-[0_0_12px_rgba(59,130,246,0.5)]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Archive Tag Cloud -->
+<div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+<h3 class="text-xs font-black tracking-[0.2em] uppercase text-slate-400 mb-6">Medical Tags</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100">2026 Cycle</span>
+<span class="px-4 py-2 rounded-xl bg-slate-50 text-slate-600 text-xs font-bold border border-slate-100">Cardio</span>
+<span class="px-4 py-2 rounded-xl bg-slate-50 text-slate-600 text-xs font-bold border border-slate-100">Post-Op</span>
+<span class="px-4 py-2 rounded-xl bg-slate-50 text-slate-600 text-xs font-bold border border-slate-100">Lab Reports</span>
+<span class="px-4 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold border border-red-100">Urgent</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

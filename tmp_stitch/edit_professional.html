@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Edit Professional | OsteoCheck Clinical</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2563eb", // Blue 600 from shared components
+            "primary-dark": "#1e40af", // Blue 800
+            "secondary": "#0f172a", // Slate 900
+            "surface": "#f8fafc", // Slate 50
+            "on-surface": "#0f172a",
+            "on-surface-variant": "#475569", // Slate 600
+            "outline": "#cbd5e1", // Slate 300
+            "error": "#dc2626",
+            "error-container": "#fee2e2",
+            "on-error-container": "#991b1b"
+          },
+          fontFamily: {
+            "headline": ["Manrope", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+            "label": ["Inter", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass-modal {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+    }
+
+    .gradient-cta {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    h1,
+    h2,
+    h3,
+    .brand-logo {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .sidebar-item-active {
+      background-color: white;
+      color: #2563eb;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+
+    .dark .sidebar-item-active {
+      background-color: #1e293b;
+      color: #60a5fa;
+    }
+  </style>
+</head>
+
+<body class="flex min-h-screen">
+  <!-- SideNavBar Component -->
+  <aside
+    class="h-screen w-64 fixed left-0 top-0 flex flex-col p-4 space-y-2 bg-slate-50 dark:bg-slate-950 z-40 border-r border-slate-100 dark:border-slate-800">
+    <div class="px-3 py-6 mb-4 flex flex-col items-start gap-4">
+      <img alt="OsteoCheck Logo" class="h-10 w-auto"
+        src="https://lh3.googleusercontent.com/aida/ADBb0uiEsvO3_B7uPnsGzRfmHuEDAbex8ju3dF_Dm6rWU6j-nCEw1RtgOL_IpYaimcN8zcS7gXYDvfHbicCXoNxb0-EQ2d0nt-OtjFaRhc6z4HVDxEtRUyvRk-BuFgG0VfWX4esaYSgvKgBuRVcKtwgP84Jdq_6jIe-qxe7KPDiQPsO8fwPpCP6C2UU_EfNEZJ7U5c7ak7QcZ8k4kjUyZ2LOHcvO1dRu3iQv0SuXmvS2vjNdvfzwJqz4G4qa-paq4XfhMXTBUf_LlOfOvlQ" />
+      <div>
+        <p class="text-lg font-black text-blue-900 dark:text-blue-100">OsteoCheck</p>
+        <p class="text-xs text-slate-500 font-medium">Clinical Admin</p>
+      </div>
+    </div>
+    <nav class="flex-1 space-y-1">
+      <a class="flex items-center gap-3 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1 transition-transform py-2.5 px-4 rounded-lg"
+        href="#">
+        <span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+        Dashboard
+      </a>
+      <a class="flex items-center gap-3 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1 transition-transform py-2.5 px-4 rounded-lg"
+        href="#">
+        <span class="material-symbols-outlined text-[20px]" data-icon="medical_services">medical_services</span>
+        Patient Records
+      </a>
+      <a class="flex items-center gap-3 text-sm font-semibold sidebar-item-active py-2.5 px-4 rounded-lg" href="#">
+        <span class="material-symbols-outlined text-[20px] text-blue-600 dark:text-blue-400" data-icon="groups"
+          style="font-variation-settings: 'FILL' 1;">groups</span>
+        Staff Directory
+      </a>
+      <a class="flex items-center gap-3 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1 transition-transform py-2.5 px-4 rounded-lg"
+        href="#">
+        <span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+        Reports
+      </a>
+    </nav>
+    <div class="mt-auto pt-4 space-y-1">
+      <button
+        class="w-full flex items-center justify-center gap-2 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl transition-all shadow-md active:scale-95 duration-150">
+        <span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+        Add New Entry
+      </button>
+      <a class="flex items-center gap-3 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1 transition-transform py-2.5 px-4"
+        href="#">
+        <span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+        Help Center
+      </a>
+      <a class="flex items-center gap-3 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:translate-x-1 transition-transform py-2.5 px-4"
+        href="#">
+        <span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+        Logout
+      </a>
+    </div>
+  </aside>
+  <!-- Main Content Area -->
+  <main class="flex-1 ml-64 min-h-screen bg-slate-50 relative">
+    <!-- TopNavBar Component -->
+    <header
+      class="fixed top-0 right-0 left-64 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none font-['Manrope'] antialiased">
+      <div class="flex justify-between items-center px-6 py-3 w-full">
+        <div class="flex items-center gap-8">
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              data-icon="search">search</span>
+            <input
+              class="pl-10 pr-4 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-full border-none focus:ring-2 focus:ring-blue-500/20 text-sm w-64"
+              placeholder="Search records..." type="text" />
+          </div>
+          <nav class="hidden lg:flex items-center gap-6">
+            <a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 px-3 py-1.5 rounded-lg transition-colors"
+              href="#">Overview</a>
+            <a class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 px-3 py-1.5 rounded-lg transition-colors"
+              href="#">Reports</a>
+            <a class="text-blue-700 dark:text-blue-300 font-semibold text-sm px-3 py-1.5" href="#">Archive</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 duration-200"><span
+              class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+          <button
+            class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-colors active:scale-95 duration-200"><span
+              class="material-symbols-outlined" data-icon="settings">settings</span></button>
+          <div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1"></div>
+          <img alt="User profile" class="w-8 h-8 rounded-full object-cover border border-slate-200"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMfcNRaRvMDbz7F3gM3jpJpslQFZnjcnSxgaOK33oy-wMoYecNFw6e1SE0cUpRXiwgX7QnzfqQZOD8HqatuIOg7OIZpfnJ04oaBzjZjG94UL7AzPI5RUe_Wt3x1p-qeQ3o3CkRAjbCtBEOnkcG0m6fVP7OJfmrSqf0Kg4h4zFbY5KbbjOIzgKuoKDJRBS0h36Ee9qyLvg4gTqJee5QCUXnJOafHERUfycXcYgHeJPTTYf0DIPEKqLPiKOprCNh9OZm4VRU3gSvcHXg" />
+        </div>
+      </div>
+    </header>
+    <!-- Page Content: Edit Profile -->
+    <div class="max-w-4xl mx-auto px-8 py-24">
+      <div class="mb-10">
+        <nav class="flex items-center gap-2 text-sm font-medium text-slate-500 mb-4">
+          <span>Staff Directory</span>
+          <span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+          <span class="text-blue-600">Edit Profile</span>
+        </nav>
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2">Edit Professional</h1>
+        <p class="text-slate-600">Update credentials and status for the clinical staff member.</p>
+      </div>
+      <!-- Bento Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Left Column: Identity Card -->
+        <div class="md:col-span-1 space-y-6">
+          <div
+            class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+            <div class="relative mb-6">
+              <img alt="Dr. Sarah Connor Profile"
+                class="w-32 h-32 rounded-3xl object-cover border-4 border-slate-50 shadow-inner"
+                data-alt="Professional studio portrait of Dr. Sarah Connor, medical doctor with stethoscope, bright clinical background, professional lighting"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTiLCpd_8BAS3HPZVl9ed6q7a0La8R8llYeT0lPtfuF3IGFojHRYEX0E2VNdAqhPSUwrRPhdODhdGx8wOEuKgXKTZhU67cZE-mVPoIkLCh2r8SomvsUncXzhZjv-6-wwZ2UEqS-1n0gr_q-SRCFaqMvksL8Gt3hj1kt2hbMoRProKNUE-eHgqrUTBDelXvTlJ26Z1-NFyifRM6m9l1qiQ_PfDdFycf-6xAsET5IB86jFBs9a2_Z5vxjH4to5GB5xRoftJl07IZqiBe" />
+              <button
+                class="absolute -bottom-2 -right-2 bg-blue-600 text-white p-2.5 rounded-xl shadow-lg hover:bg-blue-700 transition-colors">
+                <span class="material-symbols-outlined text-[18px]" data-icon="photo_camera">photo_camera</span>
+              </button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mb-1">Dr. Sarah Connor</h2>
+            <p class="text-sm text-slate-500 font-medium mb-5">Lead Cardiologist</p>
+            <span
+              class="px-4 py-1.5 bg-blue-50 text-blue-700 text-xs font-bold rounded-full uppercase tracking-wider">Active
+              Status</span>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <label class="text-[10px] font-bold text-slate-400 tracking-widest uppercase block mb-4">System
+              Information</label>
+            <div class="space-y-4">
+              <div class="flex flex-col">
+                <span class="text-[11px] text-slate-500 uppercase font-semibold">Record Created</span>
+                <span class="text-sm font-bold text-slate-900 mt-1">Oct 24, 2021 • 09:12 AM</span>
+                <span class="text-[10px] text-slate-400 mt-1 flex items-center gap-1"><span
+                    class="material-symbols-outlined text-[12px]" data-icon="lock">lock</span> Immutable record</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-[11px] text-slate-500 uppercase font-semibold">Last Modified</span>
+                <span class="text-sm font-bold text-slate-900 mt-1">Jan 12, 2024 • 04:45 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right Column: Form Fields -->
+        <div class="md:col-span-2 space-y-6">
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="text-lg font-bold text-slate-900 mb-8 flex items-center gap-2">
+              <span class="material-symbols-outlined text-blue-600" data-icon="badge">badge</span>
+              Professional Credentials
+            </h3>
+            <form class="space-y-8">
+              <div class="space-y-6">
+                <div class="relative">
+                  <label class="block text-[11px] font-bold text-slate-500 tracking-widest uppercase mb-2 ml-1">Full
+                    Name</label>
+                  <input
+                    class="w-full bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl py-3 px-4 text-slate-900 font-medium transition-all"
+                    type="text" value="Dr. Sarah Connor" />
+                </div>
+                <div class="relative">
+                  <label class="block text-[11px] font-bold text-slate-500 tracking-widest uppercase mb-2 ml-1">Email
+                    Address</label>
+                  <input
+                    class="w-full bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl py-3 px-4 text-slate-900 font-medium transition-all"
+                    type="email" value="sarah.connor@osteocheck.com" />
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      class="block text-[11px] font-bold text-slate-500 tracking-widest uppercase mb-2 ml-1">Department</label>
+                    <select
+                      class="w-full bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl py-3 px-4 text-slate-900 font-medium transition-all appearance-none">
+                      <option>Cardiology</option>
+                      <option>Radiology</option>
+                      <option>Neurology</option>
+                      <option>Orthopedics</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      class="block text-[11px] font-bold text-slate-500 tracking-widest uppercase mb-2 ml-1">License
+                      ID</label>
+                    <input
+                      class="w-full bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-xl py-3 px-4 text-slate-900 font-medium transition-all"
+                      type="text" value="LIC-9920334-SC" />
+                  </div>
+                </div>
+              </div>
+              <div class="pt-8 border-t border-slate-100">
+                <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                  <div>
+                    <h4 class="text-sm font-bold text-slate-900">Archive Professional</h4>
+                    <p class="text-xs text-slate-500 mt-0.5">Disable clinical access without deleting records</p>
+                  </div>
+                  <label class="inline-flex items-center cursor-pointer">
+                    <input checked="" class="sr-only peer" type="checkbox" />
+                    <div
+                      class="relative w-12 h-7 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-blue-600">
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div class="flex justify-end gap-4 pt-4">
+                <button
+                  class="px-6 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-all"
+                  type="button">Discard Changes</button>
+                <button
+                  class="px-8 py-3 text-sm font-bold text-white gradient-cta rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-xl hover:shadow-blue-500/30 transition-all active:scale-95"
+                  type="submit">Save Profile</button>
+              </div>
+            </form>
+          </div>
+          <div class="bg-red-50 p-8 rounded-2xl border border-red-100">
+            <div class="flex items-start gap-4">
+              <div class="p-2.5 bg-red-100 text-red-600 rounded-xl">
+                <span class="material-symbols-outlined" data-icon="warning">warning</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-red-900 mb-1">Danger Zone</h3>
+                <p class="text-sm text-red-700/80 mb-6">Permanently remove Dr. Sarah Connor from the OsteoCheck
+                  directory. All clinical logs and permissions will be lost.</p>
+                <button
+                  class="px-6 py-3 bg-red-600 text-white text-sm font-bold rounded-xl hover:bg-red-700 transition-colors shadow-sm active:scale-95">Delete
+                  Professional</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Overlay for Modal -->
+    <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
+      <!-- Modal Component -->
+      <div class="glass-modal w-full max-w-md rounded-2xl p-10 shadow-2xl border border-white">
+        <div
+          class="flex items-center justify-center w-20 h-20 bg-red-50 text-red-600 rounded-3xl mb-8 mx-auto shadow-inner">
+          <span class="material-symbols-outlined text-[40px]" data-icon="delete_forever">delete_forever</span>
+        </div>
+        <h2 class="text-2xl font-black text-slate-900 text-center mb-4 tracking-tight">Confirm Deletion</h2>
+        <p class="text-slate-600 text-center mb-10 leading-relaxed text-sm">
+          Are you sure you want to delete <span class="font-bold text-blue-600">Dr. Sarah Connor</span>? This will
+          permanently erase clinical logs, permissions, and history from <span class="font-bold">OsteoCheck</span>.
+        </p>
+        <div class="flex flex-col gap-3">
+          <button
+            class="w-full py-4 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 transition-colors shadow-lg shadow-red-500/20 active:scale-[0.98]">Confirm
+            Deletion</button>
+          <button
+            class="w-full py-4 bg-transparent text-slate-500 font-bold hover:bg-slate-100 rounded-xl transition-all active:scale-[0.98]">Cancel
+            Action</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

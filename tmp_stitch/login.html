@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | OsteoCheck Clinical</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#3682c3", // Blue from the logo icon
+                "on-primary": "#ffffff",
+                "primary-container": "#e0ecf7",
+                "on-primary-container": "#102a43",
+                "secondary": "#102a43", // Dark navy from the logo text
+                "on-secondary": "#ffffff",
+                "surface": "#f8fafc",
+                "on-surface": "#1e293b",
+                "surface-variant": "#f1f5f9",
+                "on-surface-variant": "#64748b",
+                "outline": "#cbd5e1",
+                "outline-variant": "#e2e8f0",
+                "error": "#ba1a1a",
+              },
+              fontFamily: {
+                "headline": ["Manrope", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Inter", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .bg-primary-gradient {
+            background: linear-gradient(135deg, #3682c3 0%, #102a43 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .input-underline-focus:focus-within .focus-line {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden">
+<!-- Decorative Elements -->
+<div class="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary opacity-5 rounded-full blur-3xl"></div>
+<div class="absolute top-1/2 -right-48 w-[32rem] h-[32rem] bg-primary opacity-5 rounded-full blur-[100px]"></div>
+</div>
+<!-- Main Container -->
+<div class="w-full max-w-[1100px] grid md:grid-cols-2 bg-white rounded-xl shadow-2xl shadow-primary/5 overflow-hidden relative z-10 border border-outline-variant">
+<!-- Brand/Hero Side -->
+<div class="hidden md:flex flex-col justify-between p-12 bg-primary-gradient text-on-primary">
+<div>
+<div class="mb-12">
+<img alt="OsteoCheck Clinical Logo" class="h-16 w-auto brightness-0 invert" src="https://lh3.googleusercontent.com/aida/ADBb0uiEsvO3_B7uPnsGzRfmHuEDAbex8ju3dF_Dm6rWU6j-nCEw1RtgOL_IpYaimcN8zcS7gXYDvfHbicCXoNxb0-EQ2d0nt-OtjFaRhc6z4HVDxEtRUyvRk-BuFgG0VfWX4esaYSgvKgBuRVcKtwgP84Jdq_6jIe-qxe7KPDiQPsO8fwPpCP6C2UU_EfNEZJ7U5c7ak7QcZ8k4kjUyZ2LOHcvO1dRu3iQv0SuXmvS2vjNdvfzwJqz4G4qa-paq4XfhMXTBUf_LlOfOvlQ"/>
+</div>
+<h1 class="font-headline text-4xl font-extrabold leading-tight mb-6">
+                    Clinical Bone Health <br/>Analysis <span class="text-white/80">Simplified</span>.
+                </h1>
+<p class="text-on-primary/80 text-lg max-w-sm font-light leading-relaxed">
+                    Log in to the OsteoCheck portal to review patient scans, manage bone density reports, and collaborate on care.
+                </p>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-4 bg-white/10 p-5 rounded-xl border border-white/20 backdrop-blur-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-white/20 flex-shrink-0">
+<img alt="Doctor Portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALv0ltP_CJDfkjEBEtELFUUNAeO93tBUQG87efNvYGrUSYNFNOV-_LYsy_Gm_mS8OeJdIbtoKg-tj8TYIsHeqQWlFeGaEeERVRFPvrnoN_S2gHsYc4n3sjKtqxMVOaE8hi8dwac1ihEvPRhNw0a5RiV-ZyRUrwlSqooRljwR0pZzdOqC4CQ6MTqqFz-qU8F7djMNtk3inFRpn1L1fdmc-Dh9ZO2PMW-b6Pg24uHMi7StN22K9try4e_CyTkoy5uOJi3pai7hu5nmGL"/>
+</div>
+<div>
+<p class="text-sm font-medium">"OsteoCheck has transformed how we track degenerative bone markers in real-time."</p>
+<p class="text-xs opacity-70 mt-1">— Dr. Elena Vance, Senior Osteopath</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Login Form Side -->
+<div class="p-8 md:p-16 bg-white flex flex-col justify-center">
+<!-- Mobile Logo -->
+<div class="md:hidden flex items-center gap-2 mb-10">
+<img alt="Icon" class="w-10 h-10" src="https://lh3.googleusercontent.com/aida/ADBb0uhrqLK66As9oXneM_60ktDOq9THsB8z2S_2pRpXTZW1STznpvSGjBc_qZtRIqwF5QfHlKdt3yE_llWzUDkOq93A4UG7ZD9W1y4Zf92fWh69C5FevhXN-A-17jmLqRtsTwi6chRsmR_mxxkuK6hEZaAp1dnPelFURp_-hOH28TQ0ur7yL9OpADBVeP8NEzSnQjIAa1owhj3gjEnsGkb-tGwxC_T5TyYfDpN5zcnbYY2b-V914rFw3kGkwNMvqFaEMbcmMMkYrQ-WNg"/>
+<span class="font-headline font-extrabold text-2xl tracking-tight text-secondary">OsteoCheck</span>
+</div>
+<header class="mb-10">
+<h2 class="font-headline text-3xl font-bold text-secondary tracking-tight">Clinical Login</h2>
+<p class="text-on-surface-variant mt-2 text-sm">Welcome back. Enter your credentials to access the secure portal.</p>
+</header>
+<form class="space-y-6">
+<!-- Username Field -->
+<div class="relative group input-underline-focus">
+<label class="block text-[11px] font-bold text-on-surface-variant mb-1.5 uppercase tracking-wider">Professional Email</label>
+<div class="flex items-center bg-surface-variant px-4 py-3.5 rounded-t-lg transition-all border-b border-outline">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-xl" data-icon="person">person</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface placeholder:text-on-surface-variant/50 font-medium" placeholder="e.vance@osteocheck.com" type="email"/>
+</div>
+<div class="h-[2px] w-0 bg-primary absolute bottom-0 left-0 transition-all duration-300 focus-line"></div>
+</div>
+<!-- Password Field -->
+<div class="relative group input-underline-focus">
+<div class="flex justify-between items-end mb-1.5">
+<label class="block text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Password</label>
+<a class="text-xs font-semibold text-primary hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="flex items-center bg-surface-variant px-4 py-3.5 rounded-t-lg transition-all border-b border-outline">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-xl" data-icon="lock">lock</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-on-surface placeholder:text-on-surface-variant/50 font-medium" placeholder="••••••••••••" type="password"/>
+<button class="text-on-surface-variant hover:text-primary" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="visibility">visibility</span>
+</button>
+</div>
+<div class="h-[2px] w-0 bg-primary absolute bottom-0 left-0 transition-all duration-300 focus-line"></div>
+</div>
+<!-- Security Note -->
+<div class="flex items-start gap-3 p-4 bg-primary-container/50 border border-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5" data-icon="verified_user">verified_user</span>
+<p class="text-[11px] text-on-primary-container leading-relaxed font-medium">
+                        Secure 256-bit AES encryption active. This session is subject to clinical data privacy regulations and auditing.
+                    </p>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-4 pt-4">
+<button class="w-full bg-primary hover:bg-secondary text-on-primary py-4 rounded-xl font-headline font-bold text-lg shadow-lg shadow-primary/20 transition-all active:scale-[0.98]" type="submit">
+                        Enter Clinical Portal
+                    </button>
+<div class="flex items-center justify-center gap-4 py-2">
+<div class="h-px flex-grow bg-outline-variant"></div>
+<span class="text-[11px] text-on-surface-variant font-bold uppercase tracking-widest">or</span>
+<div class="h-px flex-grow bg-outline-variant"></div>
+</div>
+<button class="w-full border-2 border-outline hover:border-primary bg-white text-secondary py-3.5 rounded-xl font-bold transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="clinical_notes">clinical_notes</span>
+                        Request Staff Access
+                    </button>
+</div>
+</form>
+<footer class="mt-12 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-on-surface-variant uppercase tracking-widest font-bold border-t border-outline-variant pt-6">
+<span>© 2024 OsteoCheck Clinical</span>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+</div>
+</footer>
+</div>
+</div>
+<!-- Background Support -->
+<div class="mt-8 text-on-surface-variant text-[11px] flex items-center gap-2 opacity-70 font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+        Restricted Access. Authorized clinical personnel only. All access is logged.
+    </div>
+</body></html>
