@@ -10,6 +10,10 @@ class PatientAPI extends Api {
     getById(id: number): Promise<ReturnType<Patient>> {
         return this.get(`/patients/${id}`);
     }
+
+    deleteById(id: number): Promise<ReturnType<Patient>> {
+        return this.delete(`/patients/${id}`);
+    }
 }
 
 export default new PatientAPI();

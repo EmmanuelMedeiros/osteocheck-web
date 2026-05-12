@@ -161,10 +161,10 @@ export default function Home() {
           <Table columns={columns} dataSource={professionals} loading={isLoading} pagination={{
             position: ['bottomLeft'], itemRender: (_, type, originalElement) => {
               if (type === 'prev') {
-                return <button className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-400 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"><LeftOutlined className="text-lg" /></button>;
+                return <button className="w-8 h-8 bg-white flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-white transition-colors text-slate-400 border border-slate-200"><LeftOutlined className="text-lg" /></button>;
               }
               if (type === 'next') {
-                return <button className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-400 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"><RightOutlined className="text-lg" /></button>;
+                return <button className="w-8 h-8 bg-white flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-white transition-colors text-slate-400 border border-slate-200"><RightOutlined className="text-lg" /></button>;
               }
               return originalElement;
             }
