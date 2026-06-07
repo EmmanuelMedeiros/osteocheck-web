@@ -84,7 +84,7 @@ export default function PatientQuestionnaires({ params }: PatientQuestionnairesP
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch (err: any) {
-      console.error(err.response);
+      console.error(err);
     }
   };
 

@@ -173,12 +173,12 @@ export default function ProfessionalPatients() {
 
             <div className="overflow-x-auto w-full">
               <Table columns={columns} dataSource={patients} loading={isLoading} pagination={{
-                position: ['bottomLeft'], itemRender: (_, type, originalElement) => {
+                placement: ['bottomStart'], itemRender: (_, type, originalElement) => {
                   if (type === 'prev') {
-                    return <button className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-400 border border-slate-200"><LeftOutlined className="text-lg" /></button>;
+                    return <button className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 transition-colors text-slate-400 border border-slate-200"><LeftOutlined style={{ color: '#475569' }} className="text-lg" /></button>;
                   }
                   if (type === 'next') {
-                    return <button className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-400 border border-slate-200"><RightOutlined className="text-lg" /></button>;
+                    return <button className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 transition-colors text-slate-400 border border-slate-200"><RightOutlined style={{ color: '#475569' }} className="text-lg" /></button>;
                   }
                   return originalElement;
                 }
